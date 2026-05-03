@@ -1,37 +1,42 @@
 ---
 Task ID: 1
 Agent: Main
-Task: Build complete Craftera BD DTC landing page
+Task: Build complete Craftera BD DTC landing page (v1 React)
 
 Work Log:
 - Explored existing Next.js 16 project structure
 - Generated 5 AI product images: hero-lamp.png, lifestyle-1.png, lifestyle-2.png, product-sizes.png, product-featured.png
 - Updated layout.tsx with Hind Siliguri (Bangla) + Inter fonts, SEO metadata, brand colors
-- Updated globals.css with custom brand colors, animations (glow pulse, fade-in, slide-in, bounce, float, reveal), scrollbar styling, gradient text
-- Built complete page.tsx with all 12 sections:
-  1. Sticky Announcement Bar
-  2. Header with WhatsApp button
-  3. Hero Section with countdown timer, trust badges, CTA
-  4. Problem-Agitation (3 pain point cards)
-  5. Solution/Benefits (4 feature cards + featured image)
-  6. Social Proof (3 testimonials + 2 lifestyle images)
-  7. Pricing Section (4 product cards with best value highlight)
-  8. Risk Reversal (3 guarantee cards)
-  9. How to Order (3-step visual)
-  10. FAQ Accordion (5 questions)
-  11. Final CTA with urgency
-  12. Footer with contact info
-- Implemented conversion features:
-  - Floating WhatsApp button with pulse animation
-  - Sticky order bar (mobile) that appears after scrolling past pricing
-  - Order modal with form validation and WhatsApp redirect
-  - Countdown timer with localStorage persistence (resets every 2 days)
-  - Scroll reveal animations using IntersectionObserver
+- Updated globals.css with custom brand colors, animations, scrollbar styling, gradient text
+- Built complete React page.tsx with all 12 sections
 
 Stage Summary:
-- Complete DTC landing page for Craftera BD Facebook ad campaign
-- All sections implemented with Bangla text
-- Mobile-first responsive design with Tailwind CSS
-- Conversion-optimized with urgency, social proof, and risk reversal
-- Brand colors: Brown #6B5B4D, Sage #8A9A5B, Beige #C4B5A0, Cream #FDFBF7, Dark #2C2724
-- All interactive features: modal, countdown, sticky bar, accordion, WhatsApp integration
+- Complete DTC landing page for Craftera BD (React version)
+- All conversion features implemented
+
+---
+Task ID: 2
+Agent: Main (v2)
+Task: Build production standalone HTML landing page per updated spec
+
+Work Log:
+- Created complete standalone craftera.html (80KB) in /public/ with all 13 sections
+- Updated Next.js page.tsx to serve HTML via iframe wrapper
+- All sections built: Announcement Bar, Header, Hero, Problem, Benefits, Video Proof, Social Proof, Pricing (4 cards + hidden 7-inch), Risk Reversal, How to Order, FAQ (7 questions), Final CTA, Footer
+- Brand-compliant copy: "local artist-দের হাতে আঁকা" (not "আমার নিজের হাতে আঁকা")
+- All JS features: 48hr countdown (localStorage), order modal with live price calculation, sticky mobile bar, FAQ accordion with aria, 7-inch toggle, scroll reveal, smooth scroll
+- WhatsApp integration: encodeURIComponent for all message links, pre-filled order message format
+- Pricing: 5"=599, 7"=799 (hidden), 8"=799 BEST VALUE, 12"=1299, Combo=1299
+- Delivery calc: >=1299 free, Dhaka 80, Outside 120
+- Mobile-first responsive, 375px optimized, no horizontal scroll
+- TailwindCSS CDN, Google Fonts Hind Siliguri, vanilla JS only
+- CSS animations: glow pulse, fade-up reveal, hover lift, modal scale, prefers-reduced-motion respected
+- SEO: title, meta description, OG tags, favicon
+- Lint passes clean
+
+Stage Summary:
+- Production-ready standalone HTML at /public/craftera.html
+- Served via iframe wrapper at Next.js / route
+- Complete 13-section landing page with all conversion features
+- Brand-compliant Bangla copy throughout
+- WhatsApp order flow: modal → validate → redirect with encoded message
