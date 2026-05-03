@@ -8,12 +8,7 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
   async rewrites() {
-    return [
-      {
-        source: "/craftera",
-        destination: "/craftera.html",
-      },
-    ];
+    return [];
   },
 };
 
