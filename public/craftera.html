@@ -982,6 +982,26 @@ body.sticky-bar-active{padding-bottom:72px}
       'মোট: '+total+' টাকা\n\n'+
       'দয়া করে আমার order confirm করুন।';
 
+    // Save order to database first
+    var orderData={
+      name:name,
+      phone:phone,
+      address:address,
+      area:areaVal,
+      productSize:label,
+      productKey:id,
+      productPrice:price,
+      deliveryCharge:del,
+      totalAmount:total
+    };
+
+    fetch('/api/orders',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(orderData)
+    }).catch(function(){});
+
+    // Then open WhatsApp
     var url='https://wa.me/8801873711726?text='+encodeURIComponent(msg);
     window.open(url,'_blank');
     closeModal();
