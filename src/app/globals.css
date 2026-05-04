@@ -218,9 +218,50 @@ html {
 }
 
 /* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #6B5B4D 0%, #8A9A5B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes diaryFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes socialGlow {
+  0% { box-shadow: 0 0 0 rgba(138, 154, 91, 0); }
+  50% { box-shadow: 0 0 18px rgba(138, 154, 191, 0.35); }
+  100% { box-shadow: 0 0 0 rgba(138, 154, 91, 0); }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-diary-float {
+  animation: diaryFloat 4s ease-in-out infinite;
+}
+
+.animate-social-glow:hover {
+  animation: socialGlow 1.2s ease-in-out;
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradientFlow 4s ease infinite;
+}
+
+.clip-diagonal {
+  clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%);
+}
+
+.clip-organic {
+  clip-path: polygon(3% 0, 97% 4%, 100% 96%, 2% 100%);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.accordion-body.open {
+  max-height: 400px;
 }

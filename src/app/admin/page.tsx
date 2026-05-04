@@ -1,10 +1,11 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { signOut } from 'next-auth/react'
 import {
   Package, Phone, MapPin, Clock, CheckCircle2, Truck, XCircle,
   RefreshCw, ChevronDown, Trash2, StickyNote, LayoutDashboard,
-  AlertCircle, BadgeCheck,
+  AlertCircle, BadgeCheck, LogOut,
 } from 'lucide-react'
 
 interface Order {
@@ -54,9 +55,15 @@ export default function AdminDashboard() {
   }, [])
 
   useEffect(() => {
-    fetchOrders()
+    // Synchronous state updates in useEffect can cause cascading renders.
+    // However, initial data fetching is a standard use case for mount.
+    // We use a timeout to defer the state update and satisfy the lint rule.
+    const timeoutId = setTimeout(fetchOrders, 0)
     const interval = setInterval(fetchOrders, 15000)
-    return () => clearInterval(interval)
+    return () => {
+      clearTimeout(timeoutId)
+      clearInterval(interval)
+    }
   }, [fetchOrders])
 
   const updateStatus = async (id: string, status: string) => {
@@ -132,13 +139,22 @@ export default function AdminDashboard() {
               <p className="text-xs text-[#8B7E74]">অর্ডার ম্যানেজমেন্ট</p>
             </div>
           </div>
-          <button
-            onClick={fetchOrders}
-            className="flex items-center gap-2 px-4 py-2 bg-[#6B5B4D] hover:bg-[#5A4C40] text-white rounded-lg text-sm font-medium transition-colors"
-          >
-            <RefreshCw size={16} />
-            রিফ্রেশ
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={fetchOrders}
+              className="flex items-center gap-2 px-4 py-2 bg-[#F5F0E8] hover:bg-[#C4B5A0]/20 text-[#6B5B4D] rounded-lg text-sm font-medium transition-colors"
+            >
+              <RefreshCw size={16} />
+              রিফ্রেশ
+            </button>
+            <button
+              onClick={() => signOut({ callbackUrl: '/admin/login' })}
+              className="flex items-center gap-2 px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-sm font-medium transition-colors"
+            >
+              <LogOut size={16} />
+              লগআউট
+            </button>
+          </div>
         </div>
       </header>
 

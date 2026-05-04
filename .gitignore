@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.env
+.env.local
+.env.production
 
 # vercel
 .vercel
@@ -46,6 +49,11 @@ local-*
 *.log
 dev.log
 dev.out.log
+db/
+*.db
+*.sqlite
+.next/
+node_modules/
 test
 prompt
 
