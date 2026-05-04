@@ -1,33 +1,19 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
   const htmlPath = path.join(process.cwd(), 'src', 'app', 'craftera-landing.html');
-  let htmlContent: string;
+  let htmlContent = '';
+
   try {
     htmlContent = await fs.readFile(htmlPath, 'utf-8');
   } catch {
-    const fallbackPath = path.join(process.cwd(), 'public', 'craftera.html');
-    htmlContent = await fs.readFile(fallbackPath, 'utf-8');
+    htmlContent = '<h1>Craftera BD</h1><p>Loading...</p>';
   }
 
   return (
-    <>
-      <style>{`
-        html, body {
-          margin: 0 !important;
-          padding: 0 !important;
-          font-family: inherit !important;
-          background: inherit !important;
-          color: inherit !important;
-        }
-        body {
-          background: transparent !important;
-        }
-      `}</style>
-      <div
-        dangerouslySetInnerHTML={{ __html: htmlContent }}
-      />
-    </>
+    <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
   );
 }
