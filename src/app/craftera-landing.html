@@ -36,8 +36,16 @@ body{font-family:'Hind Siliguri','Inter',sans-serif;background:#FDFBF7;color:#2C
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes gradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes diaryFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(-1deg)}}
+@keyframes socialGlow{0%{box-shadow:0 0 0 rgba(138,154,91,0)}50%{box-shadow:0 0 18px rgba(138,154,91,.35)}100%{box-shadow:0 0 0 rgba(138,154,91,0)}}
 
 .glow-pulse{animation:glowPulse 3.5s ease-in-out infinite}
+.diary-float{animation:diaryFloat 4s ease-in-out infinite}
+.social-glow:hover{animation:socialGlow 1.2s ease-in-out}
+.gradient-flow{background-size:200% 200%;animation:gradientFlow 4s ease infinite}
+.clip-diagonal{clip-path:polygon(0 8%,100% 0,100% 92%,0 100%)}
+.clip-organic{clip-path:polygon(3% 0,97% 4%,100% 96%,2% 100%)}
 .reveal{opacity:0;transform:translateY(28px);transition:all .65s cubic-bezier(.4,0,.2,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .card-hover{transition:all .3s cubic-bezier(.4,0,.2,1)}
@@ -92,117 +100,155 @@ body.sticky-bar-active{padding-bottom:72px}
 </header>
 
 <!-- ═══════════ 3. HERO SECTION ═══════════ -->
-<section class="relative overflow-hidden bg-brand-dark min-h-[90vh] flex items-center">
-  <!-- Ambient light orbs - organic, not grid-like -->
-  <div class="absolute top-[15%] left-[10%] w-64 h-64 bg-amber-400/[0.07] rounded-full blur-[100px]"></div>
-  <div class="absolute bottom-[20%] right-[5%] w-80 h-80 bg-brand-sage/[0.06] rounded-full blur-[120px]"></div>
-  <div class="absolute top-[60%] left-[50%] w-48 h-48 bg-brand-orange/[0.04] rounded-full blur-[80px]"></div>
-  <!-- Subtle noise texture overlay -->
-  <div class="absolute inset-0 opacity-[0.03]" style="background-image:url('data:image/svg+xml,%3Csvg viewBox=%270 0 256 256%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E')"></div>
+<section class="relative overflow-hidden min-h-[92vh] flex items-end sm:items-center" style="background:linear-gradient(165deg,#1a1510 0%,#2C2724 40%,#1e1a16 70%,#252018 100%)">
+  <!-- Warm atmospheric textured background -->
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image:url('data:image/svg+xml,%3Csvg viewBox=%270 0 256 256%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E')"></div>
+  <!-- Warm vignette corners -->
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 30% 20%,rgba(232,93,4,.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(138,154,91,.04) 0%,transparent 45%)"></div>
+  <!-- Faint warm edge light from left -->
+  <div class="absolute top-0 left-0 w-1/2 h-full opacity-[0.035]" style="background:linear-gradient(90deg,rgba(255,200,100,1),transparent)"></div>
+  <!-- Subtle bottom grain line -->
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-beige/10 to-transparent"></div>
 
-  <div class="relative w-full max-w-[1200px] mx-auto px-4 py-12 sm:py-16 lg:py-0">
-    <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
-      <!-- Hero Text -->
-      <div class="flex-1 text-center lg:text-left max-w-xl lg:max-w-none order-2 lg:order-1">
-        <!-- Artisan badge - handwritten feel -->
-        <div class="inline-flex items-center gap-2 mb-6 reveal">
-          <div class="h-px w-8 bg-brand-beige/30"></div>
-          <span class="text-brand-beige/60 text-xs font-medium tracking-wider uppercase">handcrafted in bangladesh</span>
-          <div class="h-px w-8 bg-brand-beige/30"></div>
+  <div class="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-0">
+
+    <!-- ══ EDITORIAL LAYOUT: Asymmetric Grid ══ -->
+    <div class="grid lg:grid-cols-12 gap-6 lg:gap-0 items-start lg:items-end">
+
+      <!-- ── LEFT COLUMN: Diary Story Hook ── -->
+      <div class="lg:col-span-4 lg:pr-8 lg:pb-6 order-2 lg:order-1">
+        <!-- Craft process badge -->
+        <div class="inline-flex items-center gap-2 mb-5 reveal bg-white/[0.03] border border-white/[0.06] rounded-full px-4 py-2">
+          <span class="w-2 h-2 rounded-full bg-brand-sage animate-pulse"></span>
+          <span class="text-brand-beige/50 text-[11px] font-medium tracking-wide">শিল্পীর হাতে তৈরি · Batch #০৭</span>
         </div>
 
-        <h1 class="text-[30px] sm:text-[42px] lg:text-[52px] font-bold text-white leading-[1.15] mb-5 reveal" style="letter-spacing:-0.01em">
-          ঘরের একটা ছোট কোণায়
-          <br>
-          <span class="relative inline-block mt-1">
-            <span class="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-brand-sage to-brand-sage">মায়াবী আলো জ্বালুন</span>
-            <span class="absolute bottom-1 left-0 right-0 h-3 bg-brand-orange/15 -skew-x-2 rounded-sm"></span>
-          </span>
-        </h1>
-
-        <p class="text-brand-beige/70 text-base sm:text-[17px] leading-relaxed mb-3 reveal max-w-md mx-auto lg:mx-0">
-          হাতে আঁকা glass bottle-এর ভেতরে fairy light — দিনে ডেস্কে সাজ, রাতে অন্ধকারে আলোর গল্প।
-        </p>
-
-        <!-- Price tease -->
-        <div class="flex items-center justify-center lg:justify-start gap-3 mb-7 reveal">
-          <span class="text-brand-beige/40 text-sm">শুরু</span>
-          <span class="text-white font-bold text-2xl">৫৯৯</span>
-          <span class="text-brand-beige/50 text-sm">টাকা থেকে</span>
-          <span class="mx-1 w-px h-4 bg-white/15"></span>
-          <span class="text-brand-beige/40 text-sm">COD সারা দেশে</span>
+        <!-- Diary-like personal story card -->
+        <div class="diary-float reveal bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-2xl p-5 sm:p-6 max-w-sm relative">
+          <!-- Notebook line accents -->
+          <div class="absolute left-4 top-6 bottom-6 w-px bg-brand-beige/[0.06]"></div>
+          <div class="absolute left-8 top-6 bottom-6 w-px bg-brand-beige/[0.03] hidden sm:block"></div>
+          <p class="text-brand-beige/30 text-[11px] font-medium mb-3 pl-3 sm:pl-6 tracking-wide">— আমাদের ডায়েরি থেকে</p>
+          <p class="text-brand-beige/70 text-[15px] leading-[1.8] pl-3 sm:pl-6" style="font-style:italic">
+            "প্রথম বোতলটা আঁকতে গিয়ে বুঝলাম — এটা শুধু লাইট না। এটা কারো রুমের কোণায় বসবে, কারো অন্ধকার কাটাবে।"
+          </p>
+          <div class="mt-4 pl-3 sm:pl-6 flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-brand-sage/15 flex items-center justify-center text-brand-sage text-xs font-bold">C</div>
+            <div>
+              <p class="text-brand-beige/50 text-xs font-semibold">Craftera Studio</p>
+              <p class="text-brand-beige/25 text-[10px]">ঢাকা, ২০২৫</p>
+            </div>
+          </div>
         </div>
 
-        <!-- Countdown - minimal pill -->
-        <div class="inline-flex items-center gap-3 bg-white/[0.04] backdrop-blur-sm border border-white/[0.06] rounded-full px-5 py-2.5 mb-7 reveal">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-orange"></span>
-          </span>
-          <span class="text-white/40 text-xs font-medium">অফার শেষ হতে</span>
-          <div id="countdown" class="flex gap-1 items-center text-xs font-bold font-mono">
-            <span class="bg-white/10 text-white px-1.5 py-0.5 rounded min-w-[28px] text-center" id="cd-days">--</span>
-            <span class="text-white/20 text-[10px]">:</span>
-            <span class="bg-white/10 text-white px-1.5 py-0.5 rounded min-w-[28px] text-center" id="cd-hours">--</span>
-            <span class="text-white/20 text-[10px]">:</span>
-            <span class="bg-white/10 text-white px-1.5 py-0.5 rounded min-w-[28px] text-center" id="cd-mins">--</span>
-            <span class="text-white/20 text-[10px]">:</span>
-            <span class="bg-brand-orange/80 text-white px-1.5 py-0.5 rounded min-w-[28px] text-center" id="cd-secs">--</span>
+        <!-- Small trust row (mobile-only lg:hidden) -->
+        <div class="flex items-center gap-4 mt-5 reveal lg:hidden">
+          <span class="text-white/25 text-[11px] flex items-center gap-1">🚚 COD</span>
+          <span class="text-white/15">·</span>
+          <span class="text-white/25 text-[11px] flex items-center gap-1">📦 রিপ্লেসমেন্ট</span>
+          <span class="text-white/15">·</span>
+          <span class="text-white/25 text-[11px] flex items-center gap-1">🇧🇩 সারা দেশে</span>
+        </div>
+      </div>
+
+      <!-- ── CENTER COLUMN: Product Image (Organic, Overlapping) ── -->
+      <div class="lg:col-span-5 order-1 lg:order-2 -mx-4 sm:-mx-2 lg:mx-0 lg:-mt-4">
+        <div class="relative reveal">
+          <!-- Organic warm glow underneath -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-amber-500/[0.08] rounded-full blur-[80px]"></div>
+
+          <!-- Main image with clip-path and creative border -->
+          <div class="relative clip-organic overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)]" style="border:1px solid rgba(255,255,255,0.04)">
+            <img src="/images/hero-lamp.png" alt="Craftera ৮ ইঞ্চি Glow Bottle — হাতে আঁকা বোতল ল্যাম্প" class="w-full" width="600" height="600" fetchpriority="high">
+            <!-- Subtle warm overlay at edges -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-amber-900/10"></div>
+          </div>
+
+          <!-- Floating price tag — newspaper clipping style -->
+          <div class="absolute -bottom-3 right-4 sm:right-8 bg-brand-orange text-white rounded-lg px-4 py-2.5 shadow-xl shadow-brand-orange/25 z-10" style="transform:rotate(2deg)">
+            <p class="text-[9px] font-medium text-white/60 uppercase tracking-wider">শুরু থেকে</p>
+            <p class="text-xl font-bold -mt-0.5 leading-none">৫৯৯ টাকা</p>
+          </div>
+
+          <!-- "Hand-painted" process stamp -->
+          <div class="absolute -top-2 left-6 sm:left-10 bg-brand-dark/90 backdrop-blur-sm border border-white/[0.08] text-white rounded-lg px-3 py-2 text-[10px] font-medium shadow-lg z-10 flex items-center gap-1.5" style="transform:rotate(-1.5deg)">
+            <span class="w-4 h-4 rounded-full bg-brand-sage/20 flex items-center justify-center text-[10px]">🖌</span>
+            হাতে আঁকা · unique
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RIGHT COLUMN: Headline + CTA ── -->
+      <div class="lg:col-span-3 lg:pl-6 lg:pb-6 order-3">
+        <div class="reveal">
+          <!-- Decorative line -->
+          <div class="w-8 h-px bg-brand-sage/40 mb-6"></div>
+
+          <h1 class="text-[26px] sm:text-[34px] lg:text-[40px] font-bold text-white leading-[1.2] mb-4" style="letter-spacing:-0.02em">
+            ঘরের একটা<br>
+            ছোট কোণায়<br>
+            <span class="text-brand-sage/90">মায়াবী আলো</span>
+          </h1>
+
+          <p class="text-brand-beige/55 text-sm leading-relaxed mb-5 max-w-[260px]">
+            হাতে আঁকা glass bottle-এর ভেতরে fairy light — দিনে ডেস্কে সাজ, রাতে অন্ধকারে আলোর গল্প।
+          </p>
+        </div>
+
+        <!-- Price + COD line -->
+        <div class="reveal mb-5">
+          <div class="flex items-baseline gap-1.5 mb-1">
+            <span class="text-white font-bold text-2xl">৫৯৯</span>
+            <span class="text-brand-beige/40 text-sm">টাকা থেকে</span>
+          </div>
+          <p class="text-brand-beige/30 text-xs">COD সারা বাংলাদেশে · ১২৯৯+ তে ফ্রি ডেলিভারি</p>
+        </div>
+
+        <!-- Countdown -->
+        <div class="reveal mb-6">
+          <div class="inline-flex items-center gap-2.5 bg-white/[0.03] border border-white/[0.05] rounded-xl px-4 py-2.5">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-orange"></span>
+            </span>
+            <span class="text-white/30 text-[10px] font-medium">অফার শেষ</span>
+            <div id="countdown" class="flex gap-1 items-center text-[11px] font-bold font-mono">
+              <span class="bg-white/[0.07] text-white/80 px-1.5 py-0.5 rounded min-w-[24px] text-center" id="cd-days">--</span>
+              <span class="text-white/15 text-[9px]">:</span>
+              <span class="bg-white/[0.07] text-white/80 px-1.5 py-0.5 rounded min-w-[24px] text-center" id="cd-hours">--</span>
+              <span class="text-white/15 text-[9px]">:</span>
+              <span class="bg-white/[0.07] text-white/80 px-1.5 py-0.5 rounded min-w-[24px] text-center" id="cd-mins">--</span>
+              <span class="text-white/15 text-[9px]">:</span>
+              <span class="bg-brand-orange/70 text-white px-1.5 py-0.5 rounded min-w-[24px] text-center" id="cd-secs">--</span>
+            </div>
           </div>
         </div>
 
         <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row items-center gap-3.5 mb-10 reveal">
-          <a href="#pricing" class="group relative flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-orange to-[#d14f00] text-white px-8 py-4 rounded-2xl text-base sm:text-lg font-bold transition-all duration-300 shadow-[0_8px_30px_rgba(232,93,4,0.3)] hover:shadow-[0_12px_40px_rgba(232,93,4,0.4)] hover:scale-[1.03] active:scale-[0.98] w-full sm:w-auto overflow-hidden">
+        <div class="flex flex-col gap-2.5 mb-6 reveal">
+          <a href="#pricing" class="group relative flex items-center justify-center gap-2 bg-brand-orange hover:bg-orange-600 text-white px-6 py-3.5 rounded-xl text-sm font-bold transition-all duration-300 shadow-lg shadow-brand-orange/20 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] w-full overflow-hidden">
             <span class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
             <span class="relative">সাইজ বেছে নিন</span>
-            <span class="relative">→</span>
+            <span class="relative text-lg leading-none">→</span>
           </a>
-          <a href="https://wa.me/8801873711726?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Craftera%20Glow%20Bottle%20%E0%A6%8F%E0%A6%B0%20real%20%E0%A6%9B%E0%A6%AC%E0%A6%BF%2Fvideo%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-white/70 hover:text-white border border-white/10 hover:border-white/20 hover:bg-white/[0.04] px-6 py-3.5 rounded-2xl text-sm font-medium transition-all duration-300 w-full sm:w-auto">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="text-brand-whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.855L0 24l6.335-1.652A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82c-1.98 0-3.83-.539-5.42-1.477l-.39-.232-4.043 1.054 1.08-3.94-.255-.404A9.788 9.788 0 012.18 12c0-5.422 4.398-9.82 9.82-9.82 5.422 0 9.82 4.398 9.82 9.82 0 5.422-4.398 9.82-9.82 9.82z"/></svg>
+          <a href="https://wa.me/8801873711726?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Craftera%20Glow%20Bottle%20%E0%A6%8F%E0%A6%B0%20real%20%E0%A6%9B%E0%A6%AC%E0%A6%BF%2Fvideo%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-brand-beige/50 hover:text-white border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.03] px-5 py-3 rounded-xl text-[13px] font-medium transition-all duration-300 w-full">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="text-brand-whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.855L0 24l6.335-1.652A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82c-1.98 0-3.83-.539-5.42-1.477l-.39-.232-4.043 1.054 1.08-3.94-.255-.404A9.788 9.788 0 012.18 12c0-5.422 4.398-9.82 9.82-9.82 5.422 0 9.82 4.398 9.82 9.82 0 5.422-4.398 9.82-9.82 9.82z"/></svg>
             real ছবি দেখুন
           </a>
         </div>
 
-        <!-- Trust signals - minimal horizontal -->
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 reveal">
-          <span class="text-white/30 text-xs">🚚 COD সারা দেশে</span>
-          <span class="text-white/15">·</span>
-          <span class="text-white/30 text-xs">📦 ভাঙলে রিপ্লেসমেন্ট</span>
-          <span class="text-white/15">·</span>
-          <span class="text-white/30 text-xs">🚀 ১২৯৯+ এ ফ্রি ডেলিভারি</span>
-        </div>
-      </div>
-
-      <!-- Hero Image - more editorial style -->
-      <div class="flex-1 max-w-sm lg:max-w-md w-full order-1 lg:order-2 reveal">
-        <div class="relative">
-          <!-- Organic glow behind product -->
-          <div class="absolute inset-0 -m-8">
-            <div class="absolute inset-0 bg-gradient-to-tr from-amber-400/15 via-transparent to-brand-sage/10 rounded-full blur-3xl"></div>
-          </div>
-          <!-- Main image with soft border -->
-          <div class="relative rounded-3xl overflow-hidden shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] border border-white/[0.06]">
-            <img src="/images/hero-lamp.png" alt="Craftera ৮ ইঞ্চি Glow Bottle — হাতে আঁকা বোতল ল্যাম্প জ্বলছে" class="w-full" width="600" height="600" fetchpriority="high">
-            <!-- Soft vignette overlay -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
-          </div>
-          <!-- Floating price tag - tilted for dynamism -->
-          <div class="absolute -bottom-4 -right-2 sm:-right-4 bg-gradient-to-br from-brand-orange to-[#d14f00] text-white rounded-2xl px-5 py-3 shadow-xl shadow-brand-orange/20 float z-10" style="transform:rotate(-3deg)">
-            <p class="text-[10px] font-medium text-white/70 uppercase tracking-wider">শুরু থেকে</p>
-            <p class="text-2xl font-bold -mt-0.5">৫৯৯৳</p>
-          </div>
-          <!-- Small "handmade" badge -->
-          <div class="absolute -top-3 -left-3 bg-brand-dark/90 backdrop-blur-sm border border-white/10 text-white rounded-xl px-3 py-1.5 text-[11px] font-medium shadow-lg z-10">
-            🎨 হাতে আঁকা
-          </div>
+        <!-- Trust signals — desktop only -->
+        <div class="hidden lg:flex items-center gap-4 reveal">
+          <span class="text-white/20 text-[11px]">🚚 COD সারা দেশে</span>
+          <span class="text-white/10">·</span>
+          <span class="text-white/20 text-[11px]">📦 ভাঙলে রিপ্লেসমেন্ট</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Bottom fade to cream -->
-  <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-brand-cream to-transparent"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-brand-cream to-transparent"></div>
 </section>
 
 <!-- ═══════════ 4. PROBLEM-AGITATION ═══════════ -->
@@ -717,82 +763,154 @@ body.sticky-bar-active{padding-bottom:72px}
 
 <!-- ═══════════ 13. FOOTER ═══════════ -->
 <footer class="relative overflow-hidden bg-[#1a1714]">
-  <!-- Decorative top wave -->
+  <!-- Animated gradient accent line at top -->
+  <div class="h-[3px] w-full bg-gradient-to-r from-brand-sage via-brand-orange to-brand-beige gradient-flow"></div>
+
+  <!-- Glassmorphism background overlays -->
+  <div class="absolute inset-0 bg-gradient-to-br from-white/[0.02] via-transparent to-white/[0.01]"></div>
+  <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-brand-sage/[0.03] rounded-full blur-[120px]"></div>
+  <div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-brand-orange/[0.02] rounded-full blur-[100px]"></div>
+
+  <!-- Decorative cream wave at top -->
   <div class="absolute top-0 left-0 right-0 overflow-hidden leading-none">
-    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-[30px] sm:h-[60px]"><path d="M0 60V30C240 0 480 0 720 30C960 60 1200 60 1440 30V60H0Z" fill="#FDFBF7"/></svg>
+    <svg viewBox="0 0 1440 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-[25px] sm:h-[50px]"><path d="M0 50V25C360 0 720 50 1080 25C1260 12.5 1380 0 1440 0V50H0Z" fill="#FDFBF7"/></svg>
   </div>
 
-  <!-- Subtle glow accents -->
-  <div class="absolute top-20 left-10 w-32 h-32 bg-brand-sage/5 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-10 right-10 w-40 h-40 bg-brand-orange/5 rounded-full blur-3xl"></div>
+  <div class="relative max-w-[1200px] mx-auto px-4 pt-20 sm:pt-24 pb-6">
 
-  <div class="relative max-w-[1200px] mx-auto px-4 pt-16 sm:pt-20 pb-8">
-    <!-- Top Section: Brand + Newsletter -->
-    <div class="grid sm:grid-cols-2 gap-10 mb-14">
-      <!-- Brand Column -->
-      <div>
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-sage/20 to-brand-orange/10 flex items-center justify-center text-xl shadow-lg shadow-brand-sage/10">🌿</div>
+    <!-- ══ Brand Statement / Tagline ══ -->
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-3 mb-6">
+        <div class="h-px w-10 bg-gradient-to-r from-transparent to-brand-beige/20"></div>
+        <span class="text-brand-beige/30 text-[11px] font-medium tracking-[0.25em] uppercase">Est. 2025 · Dhaka, Bangladesh</span>
+        <div class="h-px w-10 bg-gradient-to-l from-transparent to-brand-beige/20"></div>
+      </div>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug mb-4" style="letter-spacing:-0.01em">
+        <span class="text-brand-beige/60">প্রতিটি বোতলে</span> একটা গল্প আছে।<br class="hidden sm:block">
+        <span class="text-brand-beige/60">প্রতিটি আলোয়</span> একটা হাসি জ্বলে।
+      </h2>
+      <p class="text-brand-beige/35 text-sm max-w-md mx-auto leading-relaxed">
+        কারখানার নয়, শিল্পীর হাতে তৈরি। কারণ আপনার ঘর সাজানোর জন্য সেরাটাই দরকার।
+      </p>
+    </div>
+
+    <!-- ══ 4-Column Grid ══ -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mb-14">
+
+      <!-- Column 1: Brand Info -->
+      <div class="col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2.5 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-sage/20 to-brand-orange/10 flex items-center justify-center text-lg shadow-lg shadow-brand-sage/10">🌿</div>
           <div>
-            <span class="text-white font-bold text-xl tracking-tight">Craftera</span>
-            <span class="block text-[10px] text-brand-beige/40 font-medium tracking-[0.2em] uppercase">Handmade with heart</span>
+            <span class="text-white font-bold text-lg tracking-tight">Craftera</span>
+            <span class="block text-[9px] text-brand-beige/30 font-medium tracking-[0.2em] uppercase">Handmade with heart</span>
           </div>
         </div>
-        <p class="text-brand-beige/50 text-sm leading-relaxed mb-6 max-w-sm">হাতে আঁকা glass bottle-এর ভেতরে warm fairy light — আপনার ঘরের কোণায় মায়াবী অনুভূতি আনতে আমরা কাজ করি।</p>
-        <!-- Social Icons -->
-        <div class="flex items-center gap-3">
-          <a href="https://www.facebook.com/craftera.bd.official" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#1877F2]/15 border border-white/8 hover:border-[#1877F2]/25 flex items-center justify-center text-brand-beige/50 hover:text-white transition-all duration-300 hover:scale-110">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        <p class="text-brand-beige/40 text-[13px] leading-relaxed mb-5 max-w-[260px]">
+          হাতে আঁকা glass bottle-এর ভেতরে warm fairy light — আপনার ঘরের কোণায় মায়াবী অনুভূতি আনতে আমরা কাজ করি।
+        </p>
+        <!-- Social Icons with glow hover -->
+        <div class="flex items-center gap-2.5">
+          <a href="https://www.facebook.com/craftera.bd.official" target="_blank" rel="noopener noreferrer" class="social-glow w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-[#1877F2]/20 border border-white/[0.06] hover:border-[#1877F2]/30 flex items-center justify-center text-brand-beige/40 hover:text-[#1877F2] transition-all duration-300 hover:scale-110" title="Facebook">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
-          <a href="https://wa.me/8801873711726" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-whatsapp/15 border border-white/8 hover:border-brand-whatsapp/25 flex items-center justify-center text-brand-beige/50 hover:text-white transition-all duration-300 hover:scale-110">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.855L0 24l6.335-1.652A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82c-1.98 0-3.83-.539-5.42-1.477l-.39-.232-4.043 1.054 1.08-3.94-.255-.404A9.788 9.788 0 012.18 12c0-5.422 4.398-9.82 9.82-9.82 5.422 0 9.82 4.398 9.82 9.82 0 5.422-4.398 9.82-9.82 9.82z"/></svg>
+          <a href="https://wa.me/8801873711726" target="_blank" rel="noopener noreferrer" class="social-glow w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-brand-whatsapp/20 border border-white/[0.06] hover:border-brand-whatsapp/30 flex items-center justify-center text-brand-beige/40 hover:text-brand-whatsapp transition-all duration-300 hover:scale-110" title="WhatsApp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.855L0 24l6.335-1.652A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82c-1.98 0-3.83-.539-5.42-1.477l-.39-.232-4.043 1.054 1.08-3.94-.255-.404A9.788 9.788 0 012.18 12c0-5.422 4.398-9.82 9.82-9.82 5.422 0 9.82 4.398 9.82 9.82 0 5.422-4.398 9.82-9.82 9.82z"/></svg>
           </a>
-          <a href="mailto:bdcraftera@gmail.com" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-orange/15 border border-white/8 hover:border-brand-orange/25 flex items-center justify-center text-brand-beige/50 hover:text-white transition-all duration-300 hover:scale-110">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          <a href="mailto:bdcraftera@gmail.com" class="social-glow w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-brand-orange/20 border border-white/[0.06] hover:border-brand-orange/30 flex items-center justify-center text-brand-beige/40 hover:text-brand-orange transition-all duration-300 hover:scale-110" title="Email">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
           </a>
         </div>
       </div>
 
-      <!-- Quick Links Grid -->
-      <div class="grid grid-cols-2 gap-x-8 gap-y-6 sm:pl-8 sm:border-l sm:border-white/5">
-        <div>
-          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">দ্রুত লিঙ্ক</h4>
-          <ul class="space-y-3">
-            <li><a href="#pricing" class="text-brand-beige/50 hover:text-brand-sage text-sm transition-colors duration-200 flex items-center gap-1.5"><span class="text-[10px] opacity-40">→</span> প্রাইসিং</a></li>
-            <li><a href="#faq" class="text-brand-beige/50 hover:text-brand-sage text-sm transition-colors duration-200 flex items-center gap-1.5"><span class="text-[10px] opacity-40">→</span> FAQ</a></li>
-            <li><a href="#" onclick="openModal('8inch','৮ ইঞ্চি',799);return false;" class="text-brand-beige/50 hover:text-brand-sage text-sm transition-colors duration-200 flex items-center gap-1.5"><span class="text-[10px] opacity-40">→</span> অর্ডার করুন</a></li>
-            <li><a href="#" class="text-brand-beige/50 hover:text-brand-sage text-sm transition-colors duration-200 flex items-center gap-1.5"><span class="text-[10px] opacity-40">→</span> Delivery & Refund</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">যোগাযোগ</h4>
-          <ul class="space-y-3">
-            <li><a href="tel:+8801873711726" class="text-brand-beige/50 hover:text-brand-sage text-sm transition-colors duration-200 flex items-center gap-2"><span class="text-xs">📞</span> ০১৮৭৩-৭১১৭২৬</a></li>
-            <li><a href="https://wa.me/8801873711726" target="_blank" rel="noopener noreferrer" class="text-brand-beige/50 hover:text-brand-sage text-sm transition-colors duration-200 flex items-center gap-2"><span class="text-xs">💬</span> WhatsApp</a></li>
-            <li><a href="mailto:bdcraftera@gmail.com" class="text-brand-beige/50 hover:text-brand-sage text-sm transition-colors duration-200 flex items-center gap-2"><span class="text-xs">📧</span> bdcraftera@gmail.com</a></li>
-          </ul>
-        </div>
+      <!-- Column 2: Quick Links -->
+      <div>
+        <h4 class="text-white/80 font-semibold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-sage/60"></span>
+          দ্রুত লিঙ্ক
+        </h4>
+        <ul class="space-y-3">
+          <li><a href="#pricing" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2 group"><span class="text-[10px] opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0 transition-all duration-200">→</span><span>প্রাইসিং</span></a></li>
+          <li><a href="#faq" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2 group"><span class="text-[10px] opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0 transition-all duration-200">→</span><span>FAQ</span></a></li>
+          <li><a href="#" onclick="openModal('8inch','৮ ইঞ্চি',799);return false;" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2 group"><span class="text-[10px] opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0 transition-all duration-200">→</span><span>অর্ডার করুন</span></a></li>
+          <li><a href="#" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2 group"><span class="text-[10px] opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0 transition-all duration-200">→</span><span>Delivery & Refund</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Support -->
+      <div>
+        <h4 class="text-white/80 font-semibold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-orange/60"></span>
+          সাপোর্ট
+        </h4>
+        <ul class="space-y-3">
+          <li><a href="https://wa.me/8801873711726?text=%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20order%20tracking%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2 group"><span class="text-[10px] opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0 transition-all duration-200">→</span><span>অর্ডার ট্র্যাক করুন</span></a></li>
+          <li><a href="#" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2 group"><span class="text-[10px] opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0 transition-all duration-200">→</span><span>রিটার্ন পলিসি</span></a></li>
+          <li><a href="#" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2 group"><span class="text-[10px] opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0 transition-all duration-200">→</span><span>প্রাইভেসি পলিসি</span></a></li>
+          <li><a href="#" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2 group"><span class="text-[10px] opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0 transition-all duration-200">→</span><span>শর্তাবলী</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact -->
+      <div>
+        <h4 class="text-white/80 font-semibold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-beige/50"></span>
+          যোগাযোগ
+        </h4>
+        <ul class="space-y-3.5">
+          <li>
+            <a href="tel:+8801873711726" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-xs flex-shrink-0">📞</span>
+              <span>০১৮৭৩-৭১১৭২৬</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/8801873711726" target="_blank" rel="noopener noreferrer" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-xs flex-shrink-0">💬</span>
+              <span>WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:bdcraftera@gmail.com" class="text-brand-beige/40 hover:text-brand-sage text-[13px] transition-colors duration-200 flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-xs flex-shrink-0">📧</span>
+              <span class="break-all">bdcraftera@gmail.com</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <!-- Trust Bar -->
-    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 py-6 border-t border-b border-white/5 mb-8">
-      <span class="flex items-center gap-1.5 text-brand-beige/35 text-xs"><span>🚚</span> Cash on Delivery</span>
-      <span class="text-white/10">|</span>
-      <span class="flex items-center gap-1.5 text-brand-beige/35 text-xs"><span>📦</span> ভাঙলে রিপ্লেসমেন্ট</span>
-      <span class="text-white/10">|</span>
-      <span class="flex items-center gap-1.5 text-brand-beige/35 text-xs"><span>🇧🇩</span> সারা বাংলাদেশে ডেলিভারি</span>
-      <span class="text-white/10">|</span>
-      <span class="flex items-center gap-1.5 text-brand-beige/35 text-xs"><span>💳</span> কোনো অগ্রিম টাকা নেই</span>
+    <!-- ══ Trust Badges Row ══ -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
+      <div class="bg-white/[0.03] border border-white/[0.04] rounded-xl px-4 py-3 text-center backdrop-blur-sm">
+        <span class="text-lg mb-1 block">🚚</span>
+        <span class="text-brand-beige/40 text-[11px] font-medium">Cash on Delivery</span>
+      </div>
+      <div class="bg-white/[0.03] border border-white/[0.04] rounded-xl px-4 py-3 text-center backdrop-blur-sm">
+        <span class="text-lg mb-1 block">📦</span>
+        <span class="text-brand-beige/40 text-[11px] font-medium">ভাঙলে রিপ্লেসমেন্ট</span>
+      </div>
+      <div class="bg-white/[0.03] border border-white/[0.04] rounded-xl px-4 py-3 text-center backdrop-blur-sm">
+        <span class="text-lg mb-1 block">🇧🇩</span>
+        <span class="text-brand-beige/40 text-[11px] font-medium">সারা বাংলাদেশে</span>
+      </div>
+      <div class="bg-white/[0.03] border border-white/[0.04] rounded-xl px-4 py-3 text-center backdrop-blur-sm">
+        <span class="text-lg mb-1 block">💳</span>
+        <span class="text-brand-beige/40 text-[11px] font-medium">অগ্রিম টাকা নেই</span>
+      </div>
     </div>
 
-    <!-- Bottom Bar -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-brand-beige/25">
-      <p>© 2025 Craftera BD. সর্বস্বত্ব সংরক্ষিত।</p>
-      <div class="flex items-center gap-4">
-        <a href="#" class="hover:text-brand-beige/50 transition-colors">Privacy Policy</a>
-        <a href="#" class="hover:text-brand-beige/50 transition-colors">Terms</a>
-        <span class="flex items-center gap-1">🌐 craftera.bd</span>
+    <!-- ══ Bottom Copyright Bar ══ -->
+    <div class="pt-6 border-t border-white/[0.04]">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-[11px] text-brand-beige/20">© 2025 Craftera BD · সর্বস্বত্ব সংরক্ষিত</p>
+        <div class="flex items-center gap-4 text-[11px]">
+          <a href="#" class="text-brand-beige/20 hover:text-brand-beige/40 transition-colors">Privacy Policy</a>
+          <span class="text-white/[0.06]">·</span>
+          <a href="#" class="text-brand-beige/20 hover:text-brand-beige/40 transition-colors">Terms</a>
+          <span class="text-white/[0.06]">·</span>
+          <span class="text-brand-beige/15 flex items-center gap-1">🌐 craftera.bd</span>
+        </div>
       </div>
     </div>
   </div>

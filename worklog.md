@@ -85,3 +85,37 @@ Stage Summary:
 - Footer redesigned with modern aesthetic: wave separator, icon social buttons, trust bar, clean grid layout
 - Hero redesigned with editorial/artisan feel: organic light orbs, gradient text, tilted price tag, vignette product image, ping animation countdown
 - Site verified loading at port 3000/81 with correct content
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Major redesign - Hero section (editorial layout) + Footer (glassmorphism premium)
+
+Work Log:
+- Verified "১ বছরের LED সাপোর্ট" was already removed (no matches found)
+- Added 3 new CSS keyframe animations: gradientFlow (footer accent line), diaryFloat (hero diary card), socialGlow (icon hover)
+- Added utility classes: .diary-float, .social-glow:hover, .gradient-flow, .clip-organic, .clip-diagonal
+- Completely redesigned HERO section (lines 102-252):
+  - Changed from generic "left text + right image" to editorial 3-column asymmetric grid (4/5/3 cols on desktop)
+  - Left column: "diary entry" story hook card with notebook-line accents, italic artisan quote, floating animation, Batch #07 craft badge
+  - Center column: Product image with organic clip-path, tilted "hand-painted" stamp badge, newspaper-style price tag
+  - Right column: Stacked headline (3 lines), price + COD info, compact countdown, full-width CTAs, desktop trust signals
+  - Background: Multi-layered (165° directional gradient, noise texture, warm radial vignettes, edge lighting)
+  - Mobile-first: Image appears first, diary second, CTAs third
+- Completely redesigned FOOTER section (lines 764-917):
+  - Animated gradient accent line at top (sage→orange→beige flowing)
+  - Glassmorphism overlays with blurred sage/orange orbs
+  - Large centered brand tagline poem: "প্রতিটি বোতলে একটা গল্প আছে। প্রতিটি আলোয় একটা হাসি জ্বলে।"
+  - 4-column layout: Brand info | Quick Links | Support | Contact
+  - Social icons with glow-on-hover (brand-color targeting: blue FB, green WA, orange email)
+  - Links with animated arrow-slide-in on hover
+  - Trust badges in 2×2 / 4-column glassmorphism card grid
+  - Clean copyright bar with Privacy/Terms links
+- All existing functionality preserved: countdown IDs, pricing anchors, WhatsApp links, contact info
+- Dev server restarted and verified (HTTP 200)
+
+Stage Summary:
+- Hero section now has editorial/magazine-spread layout with diary story hook - avoids AI-generated look
+- Footer now has premium glassmorphism design with animated gradient accent, hover glow effects, and brand poetry
+- All functional elements (countdown, CTAs, WhatsApp, pricing anchor) verified intact
+- Site live and loading correctly at port 3000
