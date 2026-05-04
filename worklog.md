@@ -40,3 +40,27 @@ Stage Summary:
 - Complete 13-section landing page with all conversion features
 - Brand-compliant Bangla copy throughout
 - WhatsApp order flow: modal → validate → redirect with encoded message
+
+---
+Task ID: 3
+Agent: Main
+Task: Fix site loading issue and implement order dashboard flow
+
+Work Log:
+- Dev server was down (process died between sessions)
+- Restarted dev server - site loads with 200 status
+- Found previous session had already built: Prisma Order model, /api/orders routes (GET/POST/PATCH/DELETE), admin dashboard at /admin
+- Original craftera.html was root-owned (couldn't write to it)
+- Copied to writable location: src/app/craftera-landing.html
+- Updated page.tsx to read from new location with fallback
+- Changed order submit button from WhatsApp green to orange with "✅ অর্ডার কনফার্ম করুন" text
+- Added loading spinner state ("জমা হচ্ছে...")
+- Added success message state ("অর্ডার সফলভাবে জমা হয়েছে!")
+- Updated submitOrder() JS: shows loading → saves to /api/orders → shows success (or falls back to WhatsApp on error)
+- Verified DB schema is in sync (Order model with all fields)
+
+Stage Summary:
+- Landing page serves at / with order form that submits to database
+- Admin dashboard at /admin shows all orders with status management (pending/confirmed/shipped/delivered/cancelled)
+- Order flow: customer fills form → clicks "অর্ডার কনফার্ম করুন" → loading state → saved to DB → success message
+- WhatsApp fallback only triggers if API call fails
