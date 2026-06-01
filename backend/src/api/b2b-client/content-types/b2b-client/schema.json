@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "b2b_clients",
+  "info": {
+    "singularName": "b2b-client",
+    "pluralName": "b2b-clients",
+    "displayName": "B2B - Client",
+    "description": "B2B Corporate Clients and wholesale accounts"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "companyName": {
+      "type": "string",
+      "required": true
+    },
+    "contactName": {
+      "type": "string"
+    },
+    "contactPhone": {
+      "type": "string"
+    },
+    "tradeLicenseOrVat": {
+      "type": "string"
+    },
+    "countryRegion": {
+      "type": "string"
+    },
+    "accountStatus": {
+      "type": "enumeration",
+      "enum": [
+        "Pending Review",
+        "Approved",
+        "Suspended"
+      ],
+      "default": "Pending Review"
+    },
+    "creditLimit": {
+      "type": "decimal",
+      "default": 0
+    },
+    "tier": {
+      "type": "enumeration",
+      "enum": [
+        "Standard",
+        "Silver",
+        "Gold",
+        "Platinum"
+      ],
+      "default": "Standard"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

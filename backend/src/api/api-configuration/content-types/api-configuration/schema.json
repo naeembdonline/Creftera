@@ -1,0 +1,29 @@
+{
+  "kind": "singleType",
+  "collectionName": "api_configurations",
+  "info": {
+    "singularName": "api-configuration",
+    "pluralName": "api-configurations",
+    "displayName": "API Configuration",
+    "description": "Store API credentials for email notifications and mobile SMS alerts"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "resendApiKey": {
+      "type": "string"
+    },
+    "resendSenderEmail": {
+      "type": "string",
+      "default": "order@craftera.bd"
+    },
+    "smsGatewayToken": {
+      "type": "string"
+    },
+    "smsSenderId": {
+      "type": "string"
+    }
+  }
+}

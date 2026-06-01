@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Test - Craftera</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-result {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #ddd;
+        }
+        .success { border-left-color: #4CAF50; }
+        .error { border-left-color: #f44336; }
+        .info { border-left-color: #2196F3; }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background: #45a049; }
+        #products { margin-top: 20px; }
+        .product {
+            background: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Craftera Store Test</h1>
+
+    <div id="results"></div>
+
+    <button onclick="testStore()">Test Store Loading</button>
+
+    <div id="products"></div>
+
+    <script type="module">
+        // Import the store
+        window.log = function(type, message, details = '') {
+            const resultsDiv = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.innerHTML = `<strong>${type.toUpperCase()}:</strong> ${message} ${details}`;
+            resultsDiv.appendChild(div);
+        };
+
+        async function testStore() {
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('products').innerHTML = '';
+
+            try {
+                // Test 1: API Connection
+                const apiHost = window.location.hostname === 'localhost' ? 'http://localhost:1337' : 'https://api.craftera.co';
+                log('info', `Testing API connection to: ${apiHost}`);
+
+                const response = await fetch(`${apiHost}/api/products?populate=*`);
+                log('info', `API Response status: ${response.status}`);
+
+                if (!response.ok) {
+                    log('error', 'API connection failed', `Status: ${response.status}`);
+                    return;
+                }
+
+                const data = await response.json();
+                log('success', `API Success!`, `Loaded ${data.data?.length || 0} products`);
+
+                // Test 2: Product Structure
+                if (data.data && data.data.length > 0) {
+                    const productsDiv = document.getElementById('products');
+                    data.data.forEach((item, index) => {
+                        const attrs = item.attributes || item;
+                        const productDiv = document.createElement('div');
+                        productDiv.className = 'product';
+                        productDiv.innerHTML = `
+                            <strong>${index + 1}. ${attrs.name}</strong><br>
+                            Price: ৳${attrs.price_bdt || 0} | $${attrs.price_usd || 0}<br>
+                            Image: ${attrs.defaultImage ? '✅' : '❌'} | Hover: ${attrs.hoverImage ? '✅' : '❌'}<br>
+                            Category: ${attrs.category}
+                        `;
+                        productsDiv.appendChild(productDiv);
+                    });
+
+                    log('success', 'Products parsed and displayed successfully!');
+                } else {
+                    log('error', 'No products found in API response');
+                }
+
+            } catch (error) {
+                log('error', 'Test failed', error.message);
+                console.error('Full error:', error);
+            }
+        }
+
+        // Make it available globally
+        window.testStore = testStore;
+
+        // Auto-run on page load
+        log('info', 'Page loaded. Click "Test Store Loading" to begin.');
+    </script>
+</body>
+</html>

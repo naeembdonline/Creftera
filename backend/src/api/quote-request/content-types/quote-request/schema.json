@@ -1,0 +1,89 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quote_requests",
+  "info": {
+    "singularName": "quote-request",
+    "pluralName": "quote-requests",
+    "displayName": "B2B - Quote Request",
+    "description": "B2B quote requests for bulk orders"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "quoteReference": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 50
+    },
+    "clientDetails": {
+      "type": "component",
+      "repeatable": false,
+      "component": "quote.client-details"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "quote.item"
+    },
+    "taxCalculation": {
+      "type": "component",
+      "repeatable": false,
+      "component": "quote.tax-breakdown"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "Draft",
+        "Submitted",
+        "Negotiating",
+        "Accepted",
+        "Rejected",
+        "Expired"
+      ],
+      "default": "Submitted",
+      "required": true
+    },
+    "targetDeliveryDate": {
+      "type": "date"
+    },
+    "shippingMethod": {
+      "type": "enumeration",
+      "enum": [
+        "Air Freight",
+        "Sea Freight",
+        "Standard Cargo",
+        "Express Delivery"
+      ],
+      "default": "Standard Cargo"
+    },
+    "proposedTotal": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "default": 0
+    },
+    "internalNotes": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "adminResponse": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "submittedAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "validUntil": {
+      "type": "date"
+    },
+    "client": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::b2b-client.b2b-client"
+    }
+  }
+}

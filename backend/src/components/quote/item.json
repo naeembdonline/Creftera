@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_quote_items",
+  "info": {
+    "displayName": "Quote Item",
+    "description": "A single product line item in a B2B quote request",
+    "icon": "shopping-cart"
+  },
+  "options": {},
+  "attributes": {
+    "productName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "default": 1
+    },
+    "unitWholesalePrice": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "default": 0
+    },
+    "subtotalPrice": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "default": 0,
+      "readOnly": true
+    },
+    "notes": {
+      "type": "text",
+      "maxLength": 1000
+    }
+  }
+}

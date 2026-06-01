@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_quote_client_details",
+  "info": {
+    "displayName": "Client Details",
+    "description": "Essential snapshot of the B2B client's business details at the time of quote request"
+  },
+  "options": {},
+  "attributes": {
+    "companyName": {
+      "type": "string"
+    },
+    "tradeLicenseOrVat": {
+      "type": "string"
+    },
+    "countryRegion": {
+      "type": "string"
+    },
+    "contactName": {
+      "type": "string"
+    },
+    "contactEmail": {
+      "type": "email"
+    },
+    "contactPhone": {
+      "type": "string"
+    }
+  }
+}

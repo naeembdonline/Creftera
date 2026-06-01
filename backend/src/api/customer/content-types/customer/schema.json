@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "customers",
+  "info": {
+    "singularName": "customer",
+    "pluralName": "customers",
+    "displayName": "Customer",
+    "description": "CRM Customer Profiles"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "phone": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "email": {
+      "type": "email"
+    },
+    "address": {
+      "type": "text"
+    },
+    "clientType": {
+      "type": "enumeration",
+      "enum": [
+        "Retail_B2C",
+        "Wholesale_B2B"
+      ],
+      "default": "Retail_B2C"
+    },
+    "accountManager": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "admin::user"
+    },
+    "segmentTag": {
+      "type": "enumeration",
+      "enum": [
+        "New",
+        "Regular",
+        "VIP",
+        "At-Risk"
+      ],
+      "default": "New"
+    },
+    "lifetimeValue": {
+      "type": "decimal",
+      "default": 0
+    },
+    "orders": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::order.order",
+      "mappedBy": "customer"
+    }
+  }
+}

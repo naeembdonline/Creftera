@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_product_tiered_pricings",
+  "info": {
+    "displayName": "Tiered Pricing",
+    "description": "Bulk pricing tiers for wholesale orders",
+    "icon": "layer-group"
+  },
+  "options": {},
+  "attributes": {
+    "minQuantity": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "default": 1
+    },
+    "discountPercent": {
+      "type": "integer",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    "pricePerUnit": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "default": 0
+    },
+    "tierLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100,
+      "default": "Standard"
+    }
+  }
+}

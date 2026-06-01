@@ -1,0 +1,161 @@
+/**
+ * Strapi v4 Quote Request Content Type Schema Reference
+ *
+ * This file documents the expected schema for the quote-request content type.
+ * Create this in Strapi Admin or via the schema.json file.
+ *
+ * Location: api/quote-request/content-types/quote-request/schema.json
+ */
+
+{
+  "kind": "collectionType",
+  "collectionName": "quote_requests",
+  "info": {
+    "singularName": "quote-request",
+    "pluralName": "quote-requests",
+    "displayName": "Quote Request",
+    "description": "B2B wholesale quote requests with itemized products and client details"
+  },
+  "options": {
+    "draftAndPublish": false,
+    "populateCreatorFields": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "quoteRef": {
+      "type": "string",
+      "unique": true,
+      "required": true,
+      "default": "AUTO-GENERATED"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "reviewed", "quoted", "accepted", "rejected", "expired"],
+      "default": "pending",
+      "required": true
+    },
+    "totalItems": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "totalUnits": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "estimatedTotal": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "currency": {
+      "type": "enumeration",
+      "enum": ["BDT", "USD", "EUR"],
+      "default": "BDT",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.quote-item",
+      "required": true
+    },
+    "clientDetails": {
+      "type": "component",
+      "component": "shared.client-details",
+      "required": true
+    },
+    "adminNotes": {
+      "type": "text"
+    },
+    "statusUpdatedAt": {
+      "type": "datetime"
+    },
+    "statusUpdatedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "submittedAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "ipAddress": {
+      "type": "string"
+    },
+    "userAgent": {
+      "type": "text"
+    }
+  }
+}
+
+/**
+ * Component: shared.quote-item
+ * Location: src/components/shared/quote-item.json
+ */
+{
+  "collectionName": "components_quote_items",
+  "displayName": "Quote Item",
+  "attributes": {
+    "productId": {
+      "type": "string",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "sku": {
+      "type": "string",
+      "required": true
+    },
+    "qty": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "wholesalePrice": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    }
+  }
+}
+
+/**
+ * Component: shared.client-details
+ * Location: src/components/shared/client-details.json
+ */
+{
+  "collectionName": "components_client_details",
+  "displayName": "Client Details",
+  "attributes": {
+    "contactName": {
+      "type": "string",
+      "required": true
+    },
+    "contactPhone": {
+      "type": "string"
+    },
+    "contactEmail": {
+      "type": "email",
+      "required": true
+    },
+    "companyName": {
+      "type": "string"
+    },
+    "businessType": {
+      "type": "enumeration",
+      "enum": ["retailer", "wholesaler", "designer", "hospitality", "manufacturer", "other"]
+    },
+    "country": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

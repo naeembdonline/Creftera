@@ -1,0 +1,49 @@
+{
+  "collectionName": "components_order_items",
+  "info": {
+    "displayName": "Order Item",
+    "description": "Individual product line item in a customer order",
+    "icon": "shopping-cart"
+  },
+  "options": {},
+  "attributes": {
+    "productName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "productId": {
+      "type": "string",
+      "required": true
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "default": 1
+    },
+    "unitPrice": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "default": 0
+    },
+    "subtotalPrice": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "default": 0
+    },
+    "selectedSize": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "selectedColor": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "itemNotes": {
+      "type": "text"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Loading Fix - Craftera</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .fix-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+        .test-image {
+            max-width: 200px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🖼️ Product Image Loading Test</h1>
+    
+    <div class="fix-card">
+        <h2>✅ Image Backend Status</h2>
+        <p><strong>Strapi Images:</strong> ✅ Fixed</p>
+        <p><strong>Placeholder File:</strong> ✅ Created</p>
+        <p><strong>Test URL:</strong> <code>http://localhost:1337/uploads/placeholder_product.png</code></p>
+        
+        <h3>Direct Image Test:</h3>
+        <img src="http://localhost:1337/uploads/placeholder_product.png" 
+             alt="Test Image" 
+             class="test-image"
+             onerror="this.style.border='2px solid red'; this.alt='Image failed to load';"
+             onload="console.log('✅ Image loaded successfully!');">
+        <p id="imageStatus">Testing image load...</p>
+    </div>
+
+    <div class="fix-card">
+        <h2>🛠️ Browser Cache Clear Instructions</h2>
+        <ol>
+            <li><strong>Hard Refresh:</strong> Press <code>Ctrl + Shift + R</code></li>
+            <li><strong>Or Clear Cache:</strong> 
+                <ul>
+                    <li>Press <code>F12</code> (Developer Tools)</li>
+                    <li>Right-click browser refresh button</li>
+                    <li>Select "Empty Cache and Hard Reload"</li>
+                </ul>
+            </li>
+            <li><strong>Or manually:</strong>
+                <ul>
+                    <li><code>Ctrl + H</code> (History)</li>
+                    <li>Click "Clear browsing data"</li>
+                    <li>Select "Cached images and files"</li>
+                    <li>Click "Clear data"</li>
+                </ul>
+            </li>
+        </ol>
+        <button onclick="location.reload('http://localhost:8000')">🔄 Reload Main Site</button>
+    </div>
+
+    <div class="fix-card">
+        <h2>🔍 Additional Fixes</h2>
+        <p>If images still don't load after clearing cache:</p>
+        <ul>
+            <li>Check browser console (F12 → Console) for error messages</li>
+            <li>Verify you're on <code>http://localhost:8000</code> (not https)</li>
+            <li>Check network tab (F12 → Network) for failed image requests</li>
+            <li>Try a different browser (Chrome/Firefox/Edge)</li>
+        </ul>
+    </div>
+
+    <script>
+        const testImg = document.querySelector('.test-image');
+        const statusEl = document.getElementById('imageStatus');
+
+        testImg.addEventListener('load', () => {
+            statusEl.innerHTML = '<strong style="color: green;">✅ Image loaded successfully!</strong>';
+            statusEl.style.color = 'green';
+        });
+
+        testImg.addEventListener('error', () => {
+            statusEl.innerHTML = '<strong style="color: red;">❌ Image failed to load</strong>';
+            statusEl.style.color = 'red';
+        });
+
+        console.log('Image test ready. Check console for details.');
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_product_complete_the_sets",
+  "info": {
+    "displayName": "Complete the Set",
+    "description": "Related products that complement this item for room ensembles",
+    "icon": "puzzle-piece"
+  },
+  "options": {},
+  "attributes": {
+    "productReference": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product"
+    },
+    "bundleDiscountPercent": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    "recommendationReason": {
+      "type": "enumeration",
+      "enum": [
+        "Style Match",
+        "Color Harmony",
+        "Material Pairing",
+        "Room Completion",
+        "Designer Pick"
+      ],
+      "default": "Style Match"
+    },
+    "displayOrder": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    }
+  }
+}

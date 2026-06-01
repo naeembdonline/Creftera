@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_product_sizes",
+  "info": {
+    "displayName": "Size",
+    "icon": "expand",
+    "description": "Product size options"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "Products in the Craftera catalog"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "sku": {
+      "type": "string",
+      "unique": true,
+      "maxLength": 100
+    },
+    "category": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "decor",
+        "lighting",
+        "ceramics",
+        "baskets",
+        "trays",
+        "wooden"
+      ],
+      "default": "decor"
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "packageDetails": {
+      "type": "text"
+    },
+    "price_bdt": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "price_usd": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "price_eur": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "stock": {
+      "type": "integer",
+      "default": 10,
+      "min": 0
+    },
+    "isNew": {
+      "type": "boolean",
+      "default": false
+    },
+    "seoTitle": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "metaDescription": {
+      "type": "text"
+    },
+    "categoryRef": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "products"
+    },
+    "colors": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.color"
+    },
+    "sizes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.size"
+    },
+    "defaultImage": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "hoverImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "wholesalePrice": {
+      "type": "decimal",
+      "min": 0
+    },
+    "minimumOrderQuantity": {
+      "type": "integer",
+      "default": 50,
+      "min": 1
+    },
+    "productionLeadTime": {
+      "type": "integer",
+      "min": 1
+    },
+    "samplePrice": {
+      "type": "decimal",
+      "min": 0
+    },
+    "manufacturingCost": {
+      "type": "decimal",
+      "default": 0,
+      "min": 0
+    },
+    "discountPercent": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 100
+    },
+    "tieredPricing": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.tiered-pricing"
+    },
+    "completeTheSet": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.complete-the-set"
+    },
+    "material": {
+      "type": "enumeration",
+      "enum": [
+        "Rattan",
+        "Water Hyacinth",
+        "Bamboo",
+        "Ceramic",
+        "Wood",
+        "Brass",
+        "Glass",
+        "Mixed Media"
+      ],
+      "default": "Rattan"
+    },
+    "careInstructions": {
+      "type": "text"
+    },
+    "dimensions": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "weight": {
+      "type": "decimal",
+      "min": 0
+    },
+    "relatedProducts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product"
+    },
+    "supplierName": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "unitProductionCost": {
+      "type": "decimal",
+      "min": 0,
+      "default": 0
+    },
+    "restockThreshold": {
+      "type": "integer",
+      "min": 0,
+      "default": 5
+    },
+    "lastRestockDate": {
+      "type": "datetime"
+    },
+    "warehouseLocation": {
+      "type": "enumeration",
+      "enum": [
+        "Dhaka-Main",
+        "Dhaka-North",
+        "Chittagong",
+        "Sylhet",
+        "Export-Ready"
+      ],
+      "default": "Dhaka-Main"
+    }
+  }
+}
